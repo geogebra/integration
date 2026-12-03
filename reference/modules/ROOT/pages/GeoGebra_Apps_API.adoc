@@ -729,12 +729,6 @@ callback function is specified, it is called after the file is loaded.
 
 |void copyTextToClipboard(String text)|6.0| Copies the text to the system clipboard.
 
-|void disableFpsMeasurement()|6.0| Disables the measurement of frames per second.
-
-|void enableFpsMeasurement()|6.0| Enables the measurement of frames per second.
-
-|void endDrawRecordingAndLogResults()|6.0| Ends the recording of drawing started by `startDrawRecording` and logs the results to the console.
-
 |String evalGeoGebraCAS(String cmdString)|6.0| Evaluates the given string as if it was entered into the input of GeoGebra CAS, all variables are substituted by GeoGebra objects. Returns the result in GeoGebra CAS syntax.
 
 |boolean evalMathML(String mathML)|6.0| Evaluates the input given in Presentation MathML, e.g. `++"<mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow>"++`. Returns whether evaluation was successful.
@@ -804,8 +798,6 @@ callback function is specified, it is called after the file is loaded.
 |String insertImage(String url [, String corner1, String corner2, String corner4])|6.0| Inserts an image from given URL. Optional arguments are definitions of the bottom left, bottom right and top left corners. Returns the name of the created image object.
 
 |boolean isAnimating(String objName)|6.0| Returns whether the object with given name is animating.
-
-|boolean isExercise()|6.0| Deprecated, always returns false.
 
 |boolean isFixed(String objName)|6.0| Returns whether the object with given name is fixed.
 
