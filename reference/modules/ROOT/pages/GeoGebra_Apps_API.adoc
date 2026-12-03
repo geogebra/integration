@@ -714,9 +714,90 @@ callback function is specified, it is called after the file is loaded.
 |void debug(String string) |3.2 |Prints the string to the Java Console
 |String getVersion() |5.0 |Returns the version of GeoGebra
 |void remove() |5.0 |Removes the applet and frees up memory
+|void addGeoToTV(String arg0)|6.0| ?
+|void addImage(String filename, String urlOrSvgContent)|6.0| Add mapping from filename to a data URL or SVG file content. The filename can then be referenced by XML definition of elements.
+|void addMultiuserSelection(String arg0, String arg1, String arg2, String arg3, boolean arg4)|6.0| ?
+|Promise asyncEvalCommand(String arg0)|6.0| ?
+|Promise asyncEvalCommandGetLabels(String arg0)|6.0| ?
+|void checkSaved(JsRunnable arg0)|6.0| ?
+|void copyTextToClipboard(String arg0)|6.0| ?
+|void disableFpsMeasurement()|6.0| ?
+|void enableFpsMeasurement()|6.0| ?
+|void endDrawRecordingAndLogResults()|6.0| ?
+|String evalGeoGebraCAS(String arg0)|6.0| ?
+|boolean evalMathML(String arg0)|6.0| ?
+|void exitFullScreen()|6.0| ?
+|void exportAsymptote(Function arg0)|6.0| ?
+|String exportCollada(Object arg0, Object arg1, Object arg2, Object arg3, Object arg4, Object arg5, Object arg6, Object arg7, Object arg8, Object arg9, Object arg10)|6.0| ?
+|String exportConstruction(String[] arg0)|6.0| ?
+|void exportGIF(String arg0, double arg1, double arg2, Object arg3, String arg4, Object arg5)|6.0| ?
+|void exportPGF(Function arg0)|6.0| ?
+|void exportPSTricks(Function arg0)|6.0| ?
+|String exportSimple3d(String arg0, double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11)|6.0| ?
+|void forEach(JsForEachCallbackFn cb)|6.0| ?
+|String getActivePage()|6.0| ?
+|JsArray getAxisLabels(Object arg0)|6.0| ?
+|JsArray getAxisUnits(Object arg0)|6.0| ?
+|double getConstructionSteps(Object arg0)|6.0| ?
+|JsPropertyMap getEmbeddedCalculators(Object arg0)|6.0| ?
+|Object getFileLoadingError()|6.0| ?
+|Element getFrame()|6.0| ?
+|String getImageFileName(String arg0)|6.0| ?
+|String getInputBoxState(String arg0)|6.0| ?
+|JsArray getObjectsOfItsGroup(String arg0)|6.0| ?
+|String getOrdering()|6.0| ?
+|PageContent getPageContent(String arg0)|6.0| ?
+|JsArray getPages()|6.0| ?
+|String getRounding()|6.0| ?
+|String getScreenReaderOutput(String arg0)|6.0| ?
+|JsArray getSiblingObjectNames(String arg0)|6.0| ?
+|String getStyleXML(String arg0)|6.0| ?
+|String getThumbnailBase64()|6.0| ?
+|String getToolName(int arg0)|6.0| ?
+|void groupObjects(String[] arg0)|6.0| ?
+|void handlePageAction(Object arg0, Object arg1, JsPropertyMap arg2)|6.0 Notes| ?
+|boolean hasUnlabeledPredecessors(String arg0)|6.0| ?
+|void initCAS()|6.0| ?
+|String insertImage(String arg0, String arg1, String arg2, String arg3)|6.0| ?
+|boolean isAnimating(String arg0)|6.0| ?
+|boolean isExercise()|6.0| ?
+|boolean isFixed(String arg0)|6.0| ?
+|boolean isFullScreenActive()|6.0| ?
+|boolean isSaved()|6.0| ?
+|boolean isSelectionAllowed(String arg0)|6.0| ?
+|boolean isTracing(String arg0)|6.0| ?
+|void lockTextElement(String arg0)|6.0| ?
+|void nextConstructionStep()|6.0| ?
+|void openMaterial(String arg0)|6.0| ?
+|void previewRefresh()|6.0| ?
+|void previousConstructionStep()|6.0| ?
+|void removeGeoFromTV(String arg0)|6.0| ?
+|void removeMultiuserSelections(String arg0)|6.0| ?
+|void resetAfterSaveLoginCallbacks()|6.0| ?
+|void selectPage(Object arg0)|6.0| ?
+|void setConstructionStep(double arg0, Object arg1)|6.0| ?
+|void setCorner(String arg0, double arg1, double arg2, Object arg3)|6.0| ?
+|void setFont(String label, int size, boolean bold, boolean italic, boolean serif)|6.0| ?
+|void setGlobalOptions(Object arg0)|6.0| ?
+|void setInputBoxState(String arg0, String arg1)|6.0| ?
+|void setLabelSuffixForMultiuser(int arg0)|6.0| ?
+|void setLanguage(String arg0)|6.0| ?
+|void setPageContent(String arg0, PageContent arg1)|6.0| ?
+|void setSaved(Object arg0)|6.0| ?
+|void setScriptManager(ScriptManagerW arg0)|6.0| ?
+|void setValuesOfTV(String arg0)|6.0| ?
+|void showPointsTV(String arg0, String arg1)|6.0| ?
+|void showTooltip(Object arg0)|6.0| ?
+|void startDrawRecording()|6.0| ?
+|void startSaveCallback(String arg0, String arg1, String arg2)|6.0| ?
+|void switchCalculator(String arg0)|6.0| ?
+|String translate(String arg0, Function arg1)|6.0| ?
+|void ungroupObjects(String[] arg0)|6.0 Notes| ?
+|void unlockTextElement(String arg0)|6.0 Notes| ?
+|void updateConstruction()|6.0| ?
 |===
 
-=== [#Obtaining_the_API_Object]#Obtaining the API Object#
+== [#Obtaining_the_API_Object]#Obtaining the API Object#
 
 If you are loading GeoGebra using the `++deployggb.js++` script, you can access the api as an argument of
 `++appletOnLoad++`:
