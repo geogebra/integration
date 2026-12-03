@@ -714,87 +714,164 @@ callback function is specified, it is called after the file is loaded.
 |void debug(String string) |3.2 |Prints the string to the Java Console
 |String getVersion() |5.0 |Returns the version of GeoGebra
 |void remove() |5.0 |Removes the applet and frees up memory
-|void addGeoToTV(String arg0)|6.0| ?
+
+|void addGeoToTV(String objName)|6.0| Adds the object (e.g. a function) with given name to the Table of Values.
+
 |void addImage(String filename, String urlOrSvgContent)|6.0| Add mapping from filename to a data URL or SVG file content. The filename can then be referenced by XML definition of elements.
-|void addMultiuserSelection(String arg0, String arg1, String arg2, String arg3, boolean arg4)|6.0| ?
-|Promise asyncEvalCommand(String arg0)|6.0| ?
-|Promise asyncEvalCommandGetLabels(String arg0)|6.0| ?
-|void checkSaved(JsRunnable arg0)|6.0| ?
-|void copyTextToClipboard(String arg0)|6.0| ?
-|void disableFpsMeasurement()|6.0| ?
-|void enableFpsMeasurement()|6.0| ?
-|void endDrawRecordingAndLogResults()|6.0| ?
-|String evalGeoGebraCAS(String arg0)|6.0| ?
-|boolean evalMathML(String arg0)|6.0| ?
-|void exitFullScreen()|6.0| ?
-|void exportAsymptote(Function arg0)|6.0| ?
-|String exportCollada(Object arg0, Object arg1, Object arg2, Object arg3, Object arg4, Object arg5, Object arg6, Object arg7, Object arg8, Object arg9, Object arg10)|6.0| ?
-|String exportConstruction(String[] arg0)|6.0| ?
-|void exportGIF(String arg0, double arg1, double arg2, Object arg3, String arg4, Object arg5)|6.0| ?
-|void exportPGF(Function arg0)|6.0| ?
-|void exportPSTricks(Function arg0)|6.0| ?
-|String exportSimple3d(String arg0, double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11)|6.0| ?
-|void forEach(JsForEachCallbackFn cb)|6.0| ?
-|String getActivePage()|6.0| ?
-|JsArray getAxisLabels(Object arg0)|6.0| ?
-|JsArray getAxisUnits(Object arg0)|6.0| ?
-|double getConstructionSteps(Object arg0)|6.0| ?
-|JsPropertyMap getEmbeddedCalculators(Object arg0)|6.0| ?
-|Object getFileLoadingError()|6.0| ?
-|Element getFrame()|6.0| ?
-|String getImageFileName(String arg0)|6.0| ?
-|String getInputBoxState(String arg0)|6.0| ?
-|JsArray getObjectsOfItsGroup(String arg0)|6.0| ?
-|String getOrdering()|6.0| ?
-|PageContent getPageContent(String arg0)|6.0| ?
-|JsArray getPages()|6.0| ?
-|String getRounding()|6.0| ?
-|String getScreenReaderOutput(String arg0)|6.0| ?
-|JsArray getSiblingObjectNames(String arg0)|6.0| ?
-|String getStyleXML(String arg0)|6.0| ?
-|String getThumbnailBase64()|6.0| ?
-|String getToolName(int arg0)|6.0| ?
-|void groupObjects(String[] arg0)|6.0| ?
-|void handlePageAction(Object arg0, Object arg1, JsPropertyMap arg2)|6.0 Notes| ?
-|boolean hasUnlabeledPredecessors(String arg0)|6.0| ?
-|void initCAS()|6.0| ?
-|String insertImage(String arg0, String arg1, String arg2, String arg3)|6.0| ?
-|boolean isAnimating(String arg0)|6.0| ?
-|boolean isExercise()|6.0| ?
-|boolean isFixed(String arg0)|6.0| ?
-|boolean isFullScreenActive()|6.0| ?
-|boolean isSaved()|6.0| ?
-|boolean isSelectionAllowed(String arg0)|6.0| ?
-|boolean isTracing(String arg0)|6.0| ?
-|void lockTextElement(String arg0)|6.0| ?
-|void nextConstructionStep()|6.0| ?
-|void openMaterial(String arg0)|6.0| ?
-|void previewRefresh()|6.0| ?
-|void previousConstructionStep()|6.0| ?
-|void removeGeoFromTV(String arg0)|6.0| ?
-|void removeMultiuserSelections(String arg0)|6.0| ?
-|void resetAfterSaveLoginCallbacks()|6.0| ?
-|void selectPage(Object arg0)|6.0| ?
-|void setConstructionStep(double arg0, Object arg1)|6.0| ?
-|void setCorner(String arg0, double arg1, double arg2, Object arg3)|6.0| ?
-|void setFont(String label, int size, boolean bold, boolean italic, boolean serif)|6.0| ?
-|void setGlobalOptions(Object arg0)|6.0| ?
-|void setInputBoxState(String arg0, String arg1)|6.0| ?
-|void setLabelSuffixForMultiuser(int arg0)|6.0| ?
-|void setLanguage(String arg0)|6.0| ?
-|void setPageContent(String arg0, PageContent arg1)|6.0| ?
-|void setSaved(Object arg0)|6.0| ?
-|void setScriptManager(ScriptManagerW arg0)|6.0| ?
-|void setValuesOfTV(String arg0)|6.0| ?
-|void showPointsTV(String arg0, String arg1)|6.0| ?
-|void showTooltip(Object arg0)|6.0| ?
-|void startDrawRecording()|6.0| ?
-|void startSaveCallback(String arg0, String arg1, String arg2)|6.0| ?
-|void switchCalculator(String arg0)|6.0| ?
-|String translate(String arg0, Function arg1)|6.0| ?
-|void ungroupObjects(String[] arg0)|6.0 Notes| ?
-|void unlockTextElement(String arg0)|6.0 Notes| ?
-|void updateConstruction()|6.0| ?
+
+|void addMultiuserSelection(String clientId, String userName, String color, String objName, boolean implicit)|6.0| Highlights the object with given name as selected by another user in a multiuser session. The `color` is a hex color string (e.g. `++"#FF0000"++`) and `userName` is shown in a tooltip. If `implicit` is true, the object was interacted with (added, updated) without being explicitly selected.
+
+|Promise asyncEvalCommand(String cmdString)|6.0| Like `evalCommand`, but waits until the commands needed for evaluation are loaded. Returns a promise that is resolved after successful evaluation and rejected if evaluation fails.
+
+|Promise asyncEvalCommandGetLabels(String cmdString)|6.0| Like `evalCommandGetLabels`, but waits until the commands needed for evaluation are loaded. Returns a promise that resolves to a comma-separated list of labels of the created objects.
+
+|void checkSaved(function callback)|6.0| If all content is saved, runs the callback immediately, otherwise waits until the user saves the construction.
+
+|void copyTextToClipboard(String text)|6.0| Copies the text to the system clipboard.
+
+|void disableFpsMeasurement()|6.0| Disables the measurement of frames per second.
+
+|void enableFpsMeasurement()|6.0| Enables the measurement of frames per second.
+
+|void endDrawRecordingAndLogResults()|6.0| Ends the recording of drawing started by `startDrawRecording` and logs the results to the console.
+
+|String evalGeoGebraCAS(String cmdString)|6.0| Evaluates the given string as if it was entered into the input of GeoGebra CAS, all variables are substituted by GeoGebra objects. Returns the result in GeoGebra CAS syntax.
+
+|boolean evalMathML(String mathML)|6.0| Evaluates the input given in Presentation MathML, e.g. `++"<mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow>"++`. Returns whether evaluation was successful.
+
+|void exitFullScreen()|6.0| If the app is in fullscreen mode (native or emulated), leaves the fullscreen mode.
+
+|void exportAsymptote(function callback)|6.0| Exports the current construction in Asymptote format, the result is passed as a string to the callback function.
+
+|String exportCollada([double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, double xyScale, double xzScale, double xTickDistance, double yTickDistance, double zTickDistance])|6.0| Returns 3D model of the construction in Collada format. Bounds default to -5 and 5, scales default to 1 and tick distances default to -1 (automatic).
+
+|String exportConstruction([String[] columnNames])|6.0| Returns the HTML code of the construction protocol. Supported column names are `number`, `name`, `definition`, `description`, `value` and `color` (to use object colors). Default is `++["color", "name", "definition", "value"]++`.
+
+|void exportGIF(String sliderName, double scale, double timeBetweenFrames, boolean isLoop, String filename [, double rotate])|6.0| Exports animated GIF of the construction, animating the slider with given name, and downloads it as a file. `timeBetweenFrames` is in milliseconds.
+
+|void exportPGF(function callback)|6.0| Exports the current construction in PGF/TikZ format, the result is passed as a string to the callback function.
+
+|void exportPSTricks(function callback)|6.0| Exports the current construction in PSTricks format, the result is passed as a string to the callback function.
+
+|String exportSimple3d(String name, double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, double xyScale, double xzScale, double xTickDistance, double yTickDistance, double zTickDistance)|6.0| Returns 3D model of the construction in simple 3D format.
+
+|String getActivePage()|6.0 (Notes)| Returns the ID of the selected page.
+
+|String[] getAxisLabels([int viewId])|6.0| Returns the axis labels of the given Graphics View (1 for Graphics, 2 for Graphics 2, -1 or 3 for 3D Graphics). Default is 3D.
+
+|String[] getAxisUnits([int viewId])|6.0| Returns the axis units of the given Graphics View (1 for Graphics, 2 for Graphics 2, -1 or 3 for 3D Graphics). Default is 3D.
+
+|double getConstructionSteps([boolean breakpoints])|6.0| Returns the number of construction steps. If `breakpoints` is true, only breakpoints are counted.
+
+|Object getEmbeddedCalculators([boolean includeGraspableMath])|6.0| Returns an object mapping labels of embedded calculators to their API objects.
+
+|Object getFileLoadingError()|6.0| If loading of a file failed, returns an object with error details (`status` and `statusText` properties), otherwise returns undefined.
+
+|Element getFrame()|6.0| Returns the frame DOM element of the app.
+
+|String getImageFileName(String objName)|6.0| Returns the internal filename of the image used by the object with given name (e.g. image or fill image).
+
+|String getInputBoxState(String objName)|6.0| Returns the content of input box with given name as JSON. If the object is not an input box, returns the state of the main input editor instead.
+
+|String[] getObjectsOfItsGroup(String objName)|6.0| Returns names of all objects in the same group as the object with given name.
+
+|String getOrdering()|6.0| Returns comma separated list of object names in the current order of layers.
+
+|Object getPageContent(String pageId)|6.0| Returns the content of the page with given ID as an object with properties `xml` (zipped and base64 encoded), `objects` (array of object names), `thumbnail`, `title` and `order`. In apps without pages the current construction is returned.
+
+|String[] getPages()|6.0| Returns array of page IDs.
+
+|String getRounding()|6.0| Returns the rounding setting in the format accepted by `setRounding`.
+
+|String getScreenReaderOutput(String objName)|6.0| Returns the text read by screen readers for the object with given name.
+
+|String[] getSiblingObjectNames(String objName)|6.0| Returns the names of all outputs of the command which created the given object (e.g. all intersection points); for free objects returns just the object name.
+
+|String getStyleXML(String objName)|6.0| Returns the style portion of the XML of the object with given name.
+
+|String getThumbnailBase64()|6.0| Returns base64 encoded PNG thumbnail of the construction.
+
+|String getToolName(int toolId)|6.0| Returns the localized name of the tool with given ID, see xref:Toolbar.adoc[toolbar reference] for the list of tool IDs.
+
+|void groupObjects(String[] objNames)|6.0 (Notes)| Groups the objects with given names.
+
+|void handlePageAction(String eventType, String pageId [, Object appState])|6.0 (Notes)| Performs page action. Supported event types are `addPage`, `removePage`, `movePage` (target position given by `to` property of `appState`), `renamePage` (new name given by `title` property), `pastePage` (properties `xml` and `to`) and `clearPage`.
+
+|boolean hasUnlabeledPredecessors(String objName)|6.0| Returns whether the object with given name depends on any unlabeled objects.
+
+|void initCAS()|6.0| Refreshes the CAS commands after CAS was loaded. Used internally.
+
+|String insertImage(String url [, String corner1, String corner2, String corner4])|6.0| Inserts an image from given URL. Optional arguments are definitions of the bottom left, bottom right and top left corners. Returns the name of the created image object.
+
+|boolean isAnimating(String objName)|6.0| Returns whether the object with given name is animating.
+
+|boolean isExercise()|6.0| Deprecated, always returns false.
+
+|boolean isFixed(String objName)|6.0| Returns whether the object with given name is fixed.
+
+|boolean isFullScreenActive()|6.0| Returns whether the app is in fullscreen mode.
+
+|boolean isSaved()|6.0| Returns whether the construction is saved.
+
+|boolean isSelectionAllowed(String objName)|6.0| Returns whether selection of the object with given name is allowed.
+
+|boolean isTracing(String objName)|6.0| Returns whether trace is on for the object with given name.
+
+|void lockTextElement(String objName)|6.0 (Notes)| Locks the text element with given name, so that it cannot be moved by other users in a multiuser session.
+
+|void nextConstructionStep()|6.0| Goes to the next construction step (using breakpoints if enabled in the file).
+
+|void openMaterial(String materialId)|6.0| Loads the material with given ID from geogebra.org.
+
+|void previewRefresh()|6.0 (Notes)| Refreshes the preview image of the current page.
+
+|void previousConstructionStep()|6.0| Goes to the previous construction step (using breakpoints if enabled in the file).
+
+|void removeGeoFromTV(String objName)|6.0| Removes the object with given name from the Table of Values.
+
+|void removeMultiuserSelections(String clientId)|6.0| Removes the highlighting of objects selected by user with given client ID, see `addMultiuserSelection`.
+
+|void resetAfterSaveLoginCallbacks()|6.0| Removes callbacks that would run after successful login or save.
+
+|void selectPage(String pageId)|6.0 (Notes)| Selects the page with given ID.
+
+|void setConstructionStep(double step [, boolean breakpoints])|6.0| Sets the current construction step. If `breakpoints` is true, only breakpoints are counted.
+
+|void setCorner(String objName, double x, double y [, int index])|6.0| Sets the position of the corner of an image (or other object with absolute position on screen) to (x, y), given in screen coordinates (pixels). Index of the corner is 1 for bottom right (default) or 2 for top left.
+
+|void setFont(String objName, int size, boolean bold, boolean italic, boolean serif)|6.0| Sets the font size and style of the object with given name.
+
+|void setGlobalOptions(Object options)|6.0| Sets global options. Supported properties of the `options` object are `fontSize` and `labelingStyle`.
+
+|void setInputBoxState(String state, String objName)|6.0| Sets the content of input box with given name, the `state` should be in the same JSON format as returned by `getInputBoxState`.
+
+|void setLabelSuffixForMultiuser(int userIndex)|6.0| Sets the suffix that is added to labels of new objects in a multiuser session (1 for "a", 2 for "b", ..., 27 for "aa" etc.). Negative values or 0 remove the suffix.
+
+|void setLanguage(String language)|6.0| Sets the language of the app, the argument is a language code (e.g. `++"de"++`) optionally followed by underscore and country code (e.g. `++"de_AT"++`).
+
+|void setPageContent(String pageId, Object content)|6.0| Sets the content of the page with given ID, the content should have the same format as the result of `getPageContent`.
+
+|void setSaved([boolean saved])|6.0| Marks the construction as saved (default) or unsaved.
+
+|void setValuesOfTV(String values)|6.0| Sets the x-values in Table of Values, given as comma separated string `++"min,max,step"++`.
+
+|void showPointsTV(String column, String show)|6.0| Shows or hides points for a column of the Table of Values in the Graphics View. Both arguments are strings, e.g. `showPointsTV("1", "true")`.
+
+|void showTooltip(String text)|6.0| Shows the text as a message at the bottom of the app.
+
+|void startDrawRecording()|6.0| Starts recording of drawing, see `endDrawRecordingAndLogResults`.
+
+|void startSaveCallback(String title, String visibility, String callbackAction)|6.0| Saves the construction as a material with given title and visibility (`P` for private, `S` for shared with link, `O` for public). If `callbackAction` is `clearAll`, a new construction is started after successful save.
+
+|void switchCalculator(String appCode)|6.0| Switches to a different app in GeoGebra Calculator Suite. Supported values are `graphing`, `3d`, `geometry`, `cas`, `probability` and `scientific`.
+
+|String translate(String key [, function callback])|6.0| Returns the translation of given key in the current language. As translations are loaded asynchronously, it may also return the key itself; the callback is called with the translation once translations are loaded.
+
+|void ungroupObjects(String[] objNames)|6.0 (Notes)| Ungroups the objects with given names.
+
+|void unlockTextElement(String objName)|6.0 (Notes)| Unlocks the text element with given name, see `lockTextElement`.
+
+|void updateConstruction()|6.0| Updates the construction (e.g. computes new values of random numbers).
 |===
 
 == [#Obtaining_the_API_Object]#Obtaining the API Object#
