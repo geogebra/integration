@@ -17,12 +17,13 @@ const path = require('path');
 const xml2js = require('xml2js');
 
 class XsdToAsciidoc {
-  constructor() {
+  constructor(sourceFile = 'common.xsd') {
     this.output = [];
-    this.elements = new Map();
-    this.types = new Map();
-    this.simpleTypes = new Map();
+    this.elements = new Map(); // Maps element name to { element, sourceFile }
+    this.types = new Map();    // Maps type name to { type, sourceFile }
+    this.simpleTypes = new Map(); // Maps simple type name to { type, sourceFile }
     this.schemaObj = null;
+    this.sourceFile = sourceFile; // Track which XSD file we're processing
   }
 
   async parseXsd(xsdPath) {
@@ -36,11 +37,74 @@ class XsdToAsciidoc {
     
     const parsed = await parser.parseStringPromise(content);
     this.schemaObj = parsed['xs:schema'];
+    this.xsdDir = path.dirname(xsdPath);
+    this.sourceFile = path.basename(xsdPath);
+    
+    // Load included schemas FIRST (before collecting current schema definitions)
+    if (this.schemaObj['xs:include']) {
+      for (const inc of this.schemaObj['xs:include']) {
+        const $ = inc.$ || {};
+        if ($.schemaLocation) {
+          await this.loadIncludedSchemaAsync($.schemaLocation);
+        }
+      }
+    }
+  }
+
+  async loadIncludedSchemaAsync(schemaLocation) {
+    try {
+      const includePath = path.join(this.xsdDir, schemaLocation);
+      if (!fs.existsSync(includePath)) return;
+      
+      const content = fs.readFileSync(includePath, 'utf8');
+      const parser = new xml2js.Parser({
+        explicitArray: true,
+        mergeAttrs: false,
+        charkey: 'text',
+        ignoreAttrs: false
+      });
+      
+      const parsed = await parser.parseStringPromise(content);
+      const schema = parsed['xs:schema'];
+      const includedSourceFile = path.basename(includePath);
+      
+      // Collect elements from included schema
+      if (schema && schema['xs:element']) {
+        schema['xs:element'].forEach(elem => {
+          const name = elem.$ ? elem.$.name : elem.name;
+          if (name && !this.elements.has(name)) {
+            this.elements.set(name, { element: elem, sourceFile: includedSourceFile });
+          }
+        });
+      }
+
+      // Collect complex types from included schema
+      if (schema && schema['xs:complexType']) {
+        schema['xs:complexType'].forEach(type => {
+          const name = type.$ ? type.$.name : type.name;
+          if (name && !this.types.has(name)) {
+            this.types.set(name, { type: type, sourceFile: includedSourceFile });
+          }
+        });
+      }
+
+      // Collect simple types from included schema
+      if (schema && schema['xs:simpleType']) {
+        schema['xs:simpleType'].forEach(type => {
+          const name = type.$ ? type.$.name : type.name;
+          if (name && !this.simpleTypes.has(name)) {
+            this.simpleTypes.set(name, { type: type, sourceFile: includedSourceFile });
+          }
+        });
+      }
+    } catch (err) {
+      // Skip if include fails
+    }
   }
 
   generate() {
     this.generateHeader();
-    this.collectDefinitions();
+    this.collectDefinitionsSync();
     if (this.elements.size > 0 || this.types.size > 0 || this.simpleTypes.size > 0) {
       this.generateGlobalDeclarations();
       this.generateTypeDefinitions();
@@ -60,35 +124,38 @@ class XsdToAsciidoc {
     this.output.push('');
   }
 
-  collectDefinitions() {
+  collectDefinitionsSync() {
     if (!this.schemaObj) return;
 
-    // Collect elements
+    // Collect elements from this schema (only if not already from included schemas)
     if (this.schemaObj['xs:element']) {
       this.schemaObj['xs:element'].forEach(elem => {
         const name = elem.$ ? elem.$.name : elem.name;
         if (name) {
-          this.elements.set(name, elem);
+          // Always add/overwrite with current schema's definition (it takes precedence)
+          this.elements.set(name, { element: elem, sourceFile: this.sourceFile });
         }
       });
     }
 
-    // Collect complex types
+    // Collect complex types from this schema
     if (this.schemaObj['xs:complexType']) {
       this.schemaObj['xs:complexType'].forEach(type => {
         const name = type.$ ? type.$.name : type.name;
         if (name) {
-          this.types.set(name, type);
+          // Always add/overwrite with current schema's definition (it takes precedence)
+          this.types.set(name, { type: type, sourceFile: this.sourceFile });
         }
       });
     }
 
-    // Collect simple types
+    // Collect simple types from this schema
     if (this.schemaObj['xs:simpleType']) {
       this.schemaObj['xs:simpleType'].forEach(type => {
         const name = type.$ ? type.$.name : type.name;
         if (name) {
-          this.simpleTypes.set(name, type);
+          // Always add/overwrite with current schema's definition (it takes precedence)
+          this.simpleTypes.set(name, { type: type, sourceFile: this.sourceFile });
         }
       });
     }
@@ -104,8 +171,8 @@ class XsdToAsciidoc {
     const sortedElements = Array.from(this.elements.entries())
       .sort((a, b) => a[0].localeCompare(b[0]));
     
-    sortedElements.forEach(([name, element]) => {
-      this.generateElement(name, element);
+    sortedElements.forEach(([name, data]) => {
+      this.generateElement(name, data.element);
     });
   }
 
@@ -238,8 +305,19 @@ class XsdToAsciidoc {
     const occurrence = this.formatOccurrence(minOccurs, maxOccurs);
 
     if ($.ref) {
-      // Reference to another element
-      this.output.push(`<xref:Common_XML_tags_and_types.adoc[${$.ref}]> ... </xref:Common_XML_tags_and_types.adoc[${$.ref}]> [${occurrence}]`);
+      // Reference to another element - check if it's local or from common.xsd
+      let elemData = this.elements.has($.ref) ? this.elements.get($.ref) : null;
+      let refLink;
+      
+      if (elemData && elemData.sourceFile === this.sourceFile) {
+        // Local reference
+        refLink = `xref:#Element:_${$.ref}_xibox[${$.ref}]`;
+      } else {
+        // Cross-file reference - point to common types doc
+        refLink = `xref:Common_XML_tags_and_types.adoc#Element:_${$.ref}_xibox[${$.ref}]`;
+      }
+      
+      this.output.push(`<${refLink}> ... </${refLink}> [${occurrence}]`);
       this.output.push('');
     } else if ($.name) {
       // Check if element has a type attribute
@@ -257,13 +335,20 @@ class XsdToAsciidoc {
           this.output.push(`<${$.name}`);
 
           // Add inline attributes
+        let hasAttrs = false;
           if (elem['xs:attribute']) {
             this.generateAttributeList(elem['xs:attribute'], true);
+          hasAttrs = true;
           }
 
           // Check for inline complex type
           const childType = elem['xs:complexType'];
           if (childType && childType[0]) {
+          // Add attributes from the inline complex type
+          if (childType[0]['xs:attribute']) {
+            this.generateAttributeList(childType[0]['xs:attribute'], !hasAttrs);
+          }
+
             this.output.push(`> [${occurrence}]`);
             this.output.push('');
             this.generateComplexTypeContent(childType[0], 1);
@@ -301,16 +386,16 @@ class XsdToAsciidoc {
       this.output.push('');
     }
 
-    sortedTypes.forEach(([name, type]) => {
-      this.generateComplexTypeDefinition(name, type);
+    sortedTypes.forEach(([name, data]) => {
+      this.generateComplexTypeDefinition(name, data.type);
     });
 
     // Generate simple types
     const sortedSimpleTypes = Array.from(this.simpleTypes.entries())
       .sort((a, b) => a[0].localeCompare(b[0]));
     
-    sortedSimpleTypes.forEach(([name, type]) => {
-      this.generateSimpleTypeDefinition(name, type);
+    sortedSimpleTypes.forEach(([name, data]) => {
+      this.generateSimpleTypeDefinition(name, data.type);
     });
   }
 
@@ -488,9 +573,19 @@ class XsdToAsciidoc {
       return type;
     }
 
-    // Custom types - create reference to type anchor
-    if (this.types.has(type) || this.simpleTypes.has(type)) {
-      return `xref:Common_XML_tags_and_types.adoc#Type:_${type}_xibox[${type}]`;
+    // Custom types - create reference based on source file
+    let typeData = this.types.has(type) ? this.types.get(type) : 
+                   this.simpleTypes.has(type) ? this.simpleTypes.get(type) : null;
+    
+    if (typeData) {
+      const isLocal = typeData.sourceFile === this.sourceFile;
+      if (isLocal) {
+        // Local reference - use just anchor
+        return `xref:#Type:_${type}_xibox[${type}]`;
+      } else {
+        // Cross-file reference - point to common types doc
+        return `xref:Common_XML_tags_and_types.adoc#Type:_${type}_xibox[${type}]`;
+      }
     }
 
     return type;

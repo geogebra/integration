@@ -26,7 +26,7 @@ caslabel="xs:string [0..1]"
 <inputCell
 > [0..1]
 
-<xref:Common_XML_tags_and_types.adoc[expression]> ... </xref:Common_XML_tags_and_types.adoc[expression]> [0..1]
+<xref:#Element:_expression_xibox[expression]> ... </xref:#Element:_expression_xibox[expression]> [0..1]
 
 </inputCell>
 
@@ -34,7 +34,7 @@ caslabel="xs:string [0..1]"
 <outputCell
 > [0..1]
 
-<xref:Common_XML_tags_and_types.adoc[expression]> ... </xref:Common_XML_tags_and_types.adoc[expression]> [0..1]
+<xref:#Element:_expression_xibox[expression]> ... </xref:#Element:_expression_xibox[expression]> [0..1]
 
 </outputCell>
 
@@ -59,13 +59,19 @@ Start xref:XML_Glossary.adoc[Choice] [1..1]
 Start xref:XML_Glossary.adoc[Choice] [0..*]
 
 <command
+
+name="xs:string [1]"
+
+type="xs:string [0..1]"
+
+var="xs:string [0..1]"
 > [0..1]
 
-<casMap> xref:Common_XML_tags_and_types.adoc#Type:_casMap_xibox[casMap] </casMap> [0..1]
+<casMap> xref:#Type:_casMap_xibox[casMap] </casMap> [0..1]
 
-<input> xref:Common_XML_tags_and_types.adoc#Type:_ioType_xibox[ioType] </input> [0..1]
+<input> xref:#Type:_ioType_xibox[ioType] </input> [0..1]
 
-<outputSizes> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </outputSizes> [0..1]
+<outputSizes> xref:#Type:_stringVal_xibox[stringVal] </outputSizes> [0..1]
 
 
 <output
@@ -75,18 +81,36 @@ Start xref:XML_Glossary.adoc[Choice] [0..*]
 
 </command>
 
-<xref:Common_XML_tags_and_types.adoc[element]> ... </xref:Common_XML_tags_and_types.adoc[element]> [0..1]
+<xref:#Element:_element_xibox[element]> ... </xref:#Element:_element_xibox[element]> [0..1]
 
-<xref:Common_XML_tags_and_types.adoc[cascell]> ... </xref:Common_XML_tags_and_types.adoc[cascell]> [0..1]
+<xref:#Element:_cascell_xibox[cascell]> ... </xref:#Element:_cascell_xibox[cascell]> [0..1]
 
 
 <expression
+
+exp="xs:string [0..1]"
+
+label="xs:string [0..1]"
+
+type="xref:#Type:_elType_xibox[elType] [0..1]"
 > [0..1]
 
 </expression>
 
 
 <group
+
+l0="xs:string [0..1]"
+
+l1="xs:string [0..1]"
+
+l2="xs:string [0..1]"
+
+l3="xs:string [0..1]"
+
+l4="xs:string [0..1]"
+
+l5="xs:string [0..1]"
 > [0..1]
 
 </group>
@@ -102,244 +126,322 @@ XML Instance Representation
 [[Element:_element_xibox]]
 <element
 
-type="xref:Common_XML_tags_and_types.adoc#Type:_elType_xibox[elType] [0..1]"
+type="xref:#Type:_elType_xibox[elType] [0..1]"
 
 label="xs:string [0..1]"
 >
 Start xref:XML_Glossary.adoc[Choice] [1..1]
 Start xref:XML_Glossary.adoc[Choice] [0..*]
-<length> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </length> [0..1]
+<length> xref:#Type:_intVal_xibox[intVal] </length> [0..1]
 
-<absoluteScreenLocation> xref:Common_XML_tags_and_types.adoc#Type:_xyCoords_xibox[xyCoords] </absoluteScreenLocation> [0..1]
+<absoluteScreenLocation> xref:#Type:_xyCoords_xibox[xyCoords] </absoluteScreenLocation> [0..1]
 
-<allowReflexAngle> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </allowReflexAngle> [0..1]
+<allowReflexAngle> xref:#Type:_boolVal_xibox[boolVal] </allowReflexAngle> [0..1]
 
-<auxiliary> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </auxiliary> [0..1]
+<auxiliary> xref:#Type:_boolVal_xibox[boolVal] </auxiliary> [0..1]
 
-<arcSize> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </arcSize> [0..1]
+<arcSize> xref:#Type:_intVal_xibox[intVal] </arcSize> [0..1]
 
-<animation> xref:Common_XML_tags_and_types.adoc#Type:_animation_xibox[animation] </animation> [0..1]
+<animation> xref:#Type:_animation_xibox[animation] </animation> [0..1]
 
-<caption> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </caption> [0..1]
+<caption> xref:#Type:_stringVal_xibox[stringVal] </caption> [0..1]
 
-<comboBox> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </comboBox> [0..1]
+<comboBox> xref:#Type:_boolVal_xibox[boolVal] </comboBox> [0..1]
 
-<centered> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </centered> [0..1]
+<centered> xref:#Type:_boolVal_xibox[boolVal] </centered> [0..1]
 
-<textAlign> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </textAlign> [0..1]
+<textAlign> xref:#Type:_stringVal_xibox[stringVal] </textAlign> [0..1]
 
-<levelOfDetailQuality> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </levelOfDetailQuality> [0..1]
+<levelOfDetailQuality> xref:#Type:_boolVal_xibox[boolVal] </levelOfDetailQuality> [0..1]
 
-<strokeCoords> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </strokeCoords> [0..1]
+<strokeCoords> xref:#Type:_stringVal_xibox[stringVal] </strokeCoords> [0..1]
 
-<strokeBezierCoords> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </strokeBezierCoords> [0..1]
+<strokeBezierCoords> xref:#Type:_stringVal_xibox[stringVal] </strokeBezierCoords> [0..1]
 
 
 <tempUserInput
+
+display="xs:string [0..1]"
+
+eval="xs:string [0..1]"
 > [0..1]
 
 </tempUserInput>
 
 
 <condition
+
+showObject="xs:string [0..1]"
 > [0..1]
 
 </condition>
 
 
 <checkbox
+
+fixed="xs:boolean [0..1]"
 > [0..1]
 
 </checkbox>
 
 
 <coefficients
+
+rep="xref:#Type:_representation_xibox[representation] [0..1]"
+
+data="xref:#Type:_data_xibox[data] [0..1]"
 > [0..1]
 
 </coefficients>
 
-<coords> xref:Common_XML_tags_and_types.adoc#Type:_coords_xibox[coords] </coords> [0..1]
+<coords> xref:#Type:_coords_xibox[coords] </coords> [0..1]
 
 
 <coordStyle
+
+style="xref:#Type:_coordStyles_xibox[coordStyles] [0..1]"
 > [0..1]
 
 </coordStyle>
 
-<casMap> xref:Common_XML_tags_and_types.adoc#Type:_casMap_xibox[casMap] </casMap> [0..1]
+<casMap> xref:#Type:_casMap_xibox[casMap] </casMap> [0..1]
 
 
 <decoration
+
+type="xref:#Type:_decorTypes_xibox[decorTypes] [0..1]"
 > [0..1]
 
 </decoration>
 
 
 <startStyle
+
+val="xs:string [0..1]"
 > [0..1]
 
 </startStyle>
 
 
 <endStyle
+
+val="xs:string [0..1]"
 > [0..1]
 
 </endStyle>
 
-<eigenvectors> xref:Common_XML_tags_and_types.adoc#Type:_eigenvectors_xibox[eigenvectors] </eigenvectors> [0..1]
+<eigenvectors> xref:#Type:_eigenvectors_xibox[eigenvectors] </eigenvectors> [0..1]
 
-<emphasizeRightAngle> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </emphasizeRightAngle> [0..1]
+<emphasizeRightAngle> xref:#Type:_boolVal_xibox[boolVal] </emphasizeRightAngle> [0..1]
 
 
 <eqnStyle
+
+style="xref:#Type:_eqnStyles_xibox[eqnStyles] [1]"
+
+parameter="xs:string [0..1]"
 > [0..1]
 
 </eqnStyle>
 
-<ordering> xref:Common_XML_tags_and_types.adoc#Type:_doubleVal_xibox[doubleVal] </ordering> [0..1]
+<ordering> xref:#Type:_doubleVal_xibox[doubleVal] </ordering> [0..1]
 
 
 <file
+
+name="xs:string [0..1]"
 > [0..1]
 
 </file>
 
-<fixed> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </fixed> [0..1]
+<fixed> xref:#Type:_boolVal_xibox[boolVal] </fixed> [0..1]
 
-<isShape> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </isShape> [0..1]
+<isShape> xref:#Type:_boolVal_xibox[boolVal] </isShape> [0..1]
 
-<font> xref:Common_XML_tags_and_types.adoc#Type:_fontProperties_xibox[fontProperties] </font> [0..1]
+<font> xref:#Type:_fontProperties_xibox[fontProperties] </font> [0..1]
 
-<angleStyle> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </angleStyle> [0..1]
+<angleStyle> xref:#Type:_intVal_xibox[intVal] </angleStyle> [0..1]
 
-<forceReflexAngle> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </forceReflexAngle> [0..1]
+<forceReflexAngle> xref:#Type:_boolVal_xibox[boolVal] </forceReflexAngle> [0..1]
 
 
 <ggbscript
+
+val="xs:string [0..1]"
+
+onUpdate="xs:string [0..1]"
 > [0..1]
 
 </ggbscript>
 
-<inBackground> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </inBackground> [0..1]
+<inBackground> xref:#Type:_boolVal_xibox[boolVal] </inBackground> [0..1]
 
-<interpolate> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </interpolate> [0..1]
+<interpolate> xref:#Type:_boolVal_xibox[boolVal] </interpolate> [0..1]
 
-<javascript> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </javascript> [0..1]
+<javascript> xref:#Type:_stringVal_xibox[stringVal] </javascript> [0..1]
 
-<keepTypeOnTransform> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </keepTypeOnTransform> [0..1]
+<keepTypeOnTransform> xref:#Type:_boolVal_xibox[boolVal] </keepTypeOnTransform> [0..1]
 
-<isLaTeX> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </isLaTeX> [0..1]
+<isLaTeX> xref:#Type:_boolVal_xibox[boolVal] </isLaTeX> [0..1]
 
 
 <lineStyle
+
+thickness="xref:#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
+
+type="xref:#Type:_lineTypes_xibox[lineTypes] [0..1]"
+
+typeHidden="xs:integer [0..1]"
+
+opacity="xs:double [0..1]"
+
+drawArrow="xs:boolean [0..1]"
 > [0..1]
 
 </lineStyle>
 
-<labelMode> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </labelMode> [0..1]
+<labelMode> xref:#Type:_intVal_xibox[intVal] </labelMode> [0..1]
 
-<labelOffset> xref:Common_XML_tags_and_types.adoc#Type:_xyCoords_xibox[xyCoords] </labelOffset> [0..1]
+<labelOffset> xref:#Type:_xyCoords_xibox[xyCoords] </labelOffset> [0..1]
 
-<layer> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </layer> [0..1]
+<layer> xref:#Type:_intVal_xibox[intVal] </layer> [0..1]
 
-<levelOfDetail> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </levelOfDetail> [0..1]
+<levelOfDetail> xref:#Type:_intVal_xibox[intVal] </levelOfDetail> [0..1]
 
 
 <linkedGeo
+
+exp="xs:string [0..1]"
 > [0..1]
 
 </linkedGeo>
 
 
 <listType
+
+val="xref:#Type:_elType_xibox[elType] [0..1]"
 > [0..1]
 
 </listType>
 
-<matrix> xref:Common_XML_tags_and_types.adoc#Type:_matrix_xibox[matrix] </matrix> [0..1]
+<matrix> xref:#Type:_matrix_xibox[matrix] </matrix> [0..1]
 
-<objColor> xref:Common_XML_tags_and_types.adoc#Type:_objColorType_xibox[objColorType] </objColor> [0..1]
+<objColor> xref:#Type:_objColorType_xibox[objColorType] </objColor> [0..1]
 
-<bgColor> xref:Common_XML_tags_and_types.adoc#Type:_rgbaColor_xibox[rgbaColor] </bgColor> [0..1]
+<bgColor> xref:#Type:_rgbaColor_xibox[rgbaColor] </bgColor> [0..1]
 
-<borderColor> xref:Common_XML_tags_and_types.adoc#Type:_rgbColor_xibox[rgbColor] </borderColor> [0..1]
+<borderColor> xref:#Type:_rgbColor_xibox[rgbColor] </borderColor> [0..1]
 
-<outlyingIntersections> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </outlyingIntersections> [0..1]
+<outlyingIntersections> xref:#Type:_boolVal_xibox[boolVal] </outlyingIntersections> [0..1]
 
-<pointSize> xref:Common_XML_tags_and_types.adoc#Type:_doubleVal_xibox[doubleVal] </pointSize> [0..1]
+<pointSize> xref:#Type:_doubleVal_xibox[doubleVal] </pointSize> [0..1]
 
-<fading> xref:Common_XML_tags_and_types.adoc#Type:_doubleVal_xibox[doubleVal] </fading> [0..1]
+<fading> xref:#Type:_doubleVal_xibox[doubleVal] </fading> [0..1]
 
 
 <pointStyle
+
+val="xref:#Type:_pointStyles_xibox[pointStyles] [0..1]"
 > [0..1]
 
 </pointStyle>
 
 
 <algebra
+
+labelVisible="xs:boolean [0..1]"
 > [0..1]
 
 </algebra>
 
-<incrementY> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </incrementY> [0..1]
+<incrementY> xref:#Type:_stringVal_xibox[stringVal] </incrementY> [0..1]
 
-<headStyle> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </headStyle> [0..1]
+<headStyle> xref:#Type:_intVal_xibox[intVal] </headStyle> [0..1]
 
-<parentLabel> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </parentLabel> [0..1]
+<parentLabel> xref:#Type:_stringVal_xibox[stringVal] </parentLabel> [0..1]
 
-<isMask> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </isMask> [0..1]
+<isMask> xref:#Type:_boolVal_xibox[boolVal] </isMask> [0..1]
 
 
 <dimensions
+
+width="xs:double [0..1]"
+
+height="xs:double [0..1]"
+
+unscaled="xs:boolean [0..1]"
+
+angle="xs:double [0..1]"
 > [0..1]
 
 </dimensions>
 
-<content> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </content> [0..1]
+<content> xref:#Type:_stringVal_xibox[stringVal] </content> [0..1]
 
-<contentSerif> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </contentSerif> [0..1]
+<contentSerif> xref:#Type:_boolVal_xibox[boolVal] </contentSerif> [0..1]
 
 
 <contentSize
+
+width="xs:double [0..1]"
+
+height="xs:double [0..1]"
 > [0..1]
 
 </contentSize>
 
 
 <embed
+
+id="xs:int [0..1]"
+
+app="xs:string [0..1]"
 > [0..1]
 
 </embed>
 
 
 <embedSettings
+
+showToolBar="xs:boolean [0..1]"
+
+showAlgebraInput="xs:boolean [0..1]"
+
+allowStyleBar="xs:boolean [0..1]"
 > [0..1]
 
 </embedSettings>
 
-<selectedIndex> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </selectedIndex> [0..1]
+<selectedIndex> xref:#Type:_intVal_xibox[intVal] </selectedIndex> [0..1]
 
-<selectionAllowed> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </selectionAllowed> [0..1]
+<selectionAllowed> xref:#Type:_boolVal_xibox[boolVal] </selectionAllowed> [0..1]
 
 
 <show
+
+object="xs:boolean [0..1]"
+
+label="xs:boolean [0..1]"
+
+ev="xref:#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
 > [0..1]
 
 </show>
 
-<simplifyCoefficients> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </simplifyCoefficients> [0..1]
+<simplifyCoefficients> xref:#Type:_boolVal_xibox[boolVal] </simplifyCoefficients> [0..1]
 
-<slider> xref:Common_XML_tags_and_types.adoc#Type:_slider_xibox[slider] </slider> [0..1]
+<slider> xref:#Type:_slider_xibox[slider] </slider> [0..1]
 
-<slopeTriangleSize> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </slopeTriangleSize> [0..1]
+<slopeTriangleSize> xref:#Type:_intVal_xibox[intVal] </slopeTriangleSize> [0..1]
 
-<spreadsheetTrace> xref:Common_XML_tags_and_types.adoc#Type:_spreadsheetTrace_xibox[spreadsheetTrace] </spreadsheetTrace> [0..1]
+<spreadsheetTrace> xref:#Type:_spreadsheetTrace_xibox[spreadsheetTrace] </spreadsheetTrace> [0..1]
 
-<startPoint> xref:Common_XML_tags_and_types.adoc#Type:_expCoords_xibox[expCoords] </startPoint> [0..1]
+<startPoint> xref:#Type:_expCoords_xibox[expCoords] </startPoint> [0..1]
 
 
 <tooltipMode
+
+val="xref:#Type:_tooltipModes_xibox[tooltipModes] [0..1]"
 > [0..1]
 
 </tooltipMode>
@@ -350,6 +452,12 @@ Start xref:XML_Glossary.adoc[Choice] [0..*]
 
 
 <tag
+
+key="xs:string [0..1]"
+
+value="xs:string [0..1]"
+
+barNumber="xs:int [0..1]"
 > [0..*]
 
 </tag>
@@ -358,47 +466,79 @@ Start xref:XML_Glossary.adoc[Choice] [0..*]
 
 
 <tableview
+
+column="xs:int [0..1]"
+
+points="xs:boolean [0..1]"
 > [0..1]
 
 </tableview>
 
-<trace> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </trace> [0..1]
+<trace> xref:#Type:_boolVal_xibox[boolVal] </trace> [0..1]
 
-<symbolic> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </symbolic> [0..1]
+<symbolic> xref:#Type:_boolVal_xibox[boolVal] </symbolic> [0..1]
 
-<decimals> xref:Common_XML_tags_and_types.adoc#Type:_intVal_xibox[intVal] </decimals> [0..1]
+<decimals> xref:#Type:_intVal_xibox[intVal] </decimals> [0..1]
 
-<dynamicCaption> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </dynamicCaption> [0..1]
+<dynamicCaption> xref:#Type:_stringVal_xibox[stringVal] </dynamicCaption> [0..1]
 
 
 <userinput
+
+show="xs:boolean [0..1]"
+
+value="xs:string [0..1]"
+
+valid="xs:boolean [0..1]"
 > [0..1]
 
 </userinput>
 
 
 <value
+
+val="xref:#Type:_doubleOrBool_xibox[doubleOrBool] [1]"
+
+random="xs:boolean [0..1]"
 > [0..1]
 
 </value>
 
 
 <video
+
+width="xs:double [0..1]"
+
+height="xs:double [0..1]"
+
+src="xs:string [0..1]"
+
+type="xs:string [0..1]"
 > [0..1]
 
 </video>
 
-<variables> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </variables> [0..1]
+<variables> xref:#Type:_stringVal_xibox[stringVal] </variables> [0..1]
 
 
 <table
+
+columns="xref:#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
+
+cell0="xs:string [0..1]"
+
+cell1="xs:string [0..1]"
+
+cell2="xs:string [0..1]"
+
+cell3="xs:string [0..1]"
 > [0..1]
 
 </table>
 
-<verticalAlign> xref:Common_XML_tags_and_types.adoc#Type:_stringVal_xibox[stringVal] </verticalAlign> [0..1]
+<verticalAlign> xref:#Type:_stringVal_xibox[stringVal] </verticalAlign> [0..1]
 
-<hasSpreadsheetError> xref:Common_XML_tags_and_types.adoc#Type:_boolVal_xibox[boolVal] </hasSpreadsheetError> [0..1]
+<hasSpreadsheetError> xref:#Type:_boolVal_xibox[boolVal] </hasSpreadsheetError> [0..1]
 
 End Choice
 End Choice
@@ -446,7 +586,7 @@ step="xs:string [0..1]"
 
 speed="xs:string [0..1]"
 
-type="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
+type="xref:#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
 
 playing="xs:boolean [0..1]"
 />
@@ -481,6 +621,10 @@ XML Instance Representation
 <...
 
 <entry
+
+key="xs:string [0..1]"
+
+val="xs:string [0..1]"
 > [0..*]
 
 </entry>
@@ -500,29 +644,29 @@ XML Instance Representation
 [[Type:_coords_xibox]]
 <...
 
-x="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+x="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-y="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+y="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-z="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+z="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-w="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+w="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-ox="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+ox="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-oy="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+oy="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-oz="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+oz="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-ow="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+ow="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-vx="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+vx="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-vy="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+vy="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-vz="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+vz="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 
-vw="xref:Common_XML_tags_and_types.adoc#Type:_javaDouble_xibox[javaDouble] [0..1]"
+vw="xref:#Type:_javaDouble_xibox[javaDouble] [0..1]"
 />
 
 === Type: doubleVal
@@ -589,7 +733,7 @@ XML Instance Representation
 [[Type:_expCoords_xibox]]
 <...
 
-number="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
+number="xref:#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
 
 x="xs:double [0..1]"
 
@@ -617,11 +761,11 @@ XML Instance Representation
 
 serif="xs:boolean [0..1]"
 
-size="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
+size="xref:#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
 
 sizeM="xs:double [0..1]"
 
-style="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
+style="xref:#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
 />
 
 === Type: intVal
@@ -801,11 +945,11 @@ XML Instance Representation
 [[Type:_objColorType_xibox]]
 <...
 
-r="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [1]"
+r="xref:#Type:_nonNegInt_xibox[nonNegInt] [1]"
 
-g="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [1]"
+g="xref:#Type:_nonNegInt_xibox[nonNegInt] [1]"
 
-b="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [1]"
+b="xref:#Type:_nonNegInt_xibox[nonNegInt] [1]"
 
 dynamicr="xs:string [0..1]"
 
@@ -815,9 +959,9 @@ dynamicb="xs:string [0..1]"
 
 dynamica="xs:string [0..1]"
 
-fillType="xref:Common_XML_tags_and_types.adoc#Type:_fills_xibox[fills] [0..1]"
+fillType="xref:#Type:_fills_xibox[fills] [0..1]"
 
-colorSpace="xref:Common_XML_tags_and_types.adoc#Type:_colorSpaces_xibox[colorSpaces] [0..1]"
+colorSpace="xref:#Type:_colorSpaces_xibox[colorSpaces] [0..1]"
 
 alpha="xs:double [0..1]"
 
@@ -845,13 +989,13 @@ XML Instance Representation
 [[Type:_rgbaColor_xibox]]
 <...
 
-r="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [1]"
+r="xref:#Type:_nonNegInt_xibox[nonNegInt] [1]"
 
-g="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [1]"
+g="xref:#Type:_nonNegInt_xibox[nonNegInt] [1]"
 
-b="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [1]"
+b="xref:#Type:_nonNegInt_xibox[nonNegInt] [1]"
 
-alpha="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
+alpha="xref:#Type:_nonNegInt_xibox[nonNegInt] [0..1]"
 />
 
 === Type: rgbColor
@@ -867,11 +1011,11 @@ XML Instance Representation
 [[Type:_rgbColor_xibox]]
 <...
 
-r="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [1]"
+r="xref:#Type:_nonNegInt_xibox[nonNegInt] [1]"
 
-g="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [1]"
+g="xref:#Type:_nonNegInt_xibox[nonNegInt] [1]"
 
-b="xref:Common_XML_tags_and_types.adoc#Type:_nonNegInt_xibox[nonNegInt] [1]"
+b="xref:#Type:_nonNegInt_xibox[nonNegInt] [1]"
 />
 
 === Type: slider
@@ -1151,7 +1295,7 @@ XML Instance Representation
 * Union of following types:
 ** xs:double
 ** xs:boolean
-** xref:Common_XML_tags_and_types.adoc#Type:_specialDouble_xibox[specialDouble]
+** xref:#Type:_specialDouble_xibox[specialDouble]
 
 XML Instance Representation
 
