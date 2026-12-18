@@ -7,39 +7,39 @@ in xref:XML_Glossary.adoc[XML Glossary].
 
 :toc:
 
-== [#Global_Declarations]#Global Declarations#
+== Global Declarations
 
-=== [#Element:_algebraView]#Element: algebraView#
+=== Element: algebraView
 
 XML Instance Representation
 
 [[Element:_algebraView_xibox]]
-<algebraView>
+<algebraView
+>
 
 <auxiliary
+> [0..1]
 
-show="xs:boolean [0..1]"
+</auxiliary>
 
-/> [0..1]
+<collapsed> stringVal </collapsed> [0..1]
 
-<collapsed> xref:Common_XML_tags_and_types.adoc[stringVal] </collapsed> [0..1]
 
 <mode
+> [0..1]
 
-val="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
-
-/> [0..1]
+</mode>
 
 </algebraView>
 
-=== [#Element:_axis]#Element: axis#
+=== Element: axis
 
 XML Instance Representation
 
 [[Element:_axis_xibox]]
 <axis
 
-id="xref:Common_XML_tags_and_types.adoc[axisIds] [1]"
+id="axisIds [1]"
 
 show="xs:boolean [0..1]"
 
@@ -47,7 +47,7 @@ label="xs:string [0..1]"
 
 unitLabel="xs:string [0..1]"
 
-tickStyle="xref:Common_XML_tags_and_types.adoc[tickStyles] [0..1]"
+tickStyle="tickStyles [0..1]"
 
 tickDistance="xs:double [0..1]"
 
@@ -57,155 +57,123 @@ positiveAxis="xs:boolean [0..1]"
 
 showNumbers="xs:boolean [0..1]"
 
-/>
+tickExpression="xs:string [0..1]"
 
-=== [#Element:_euclidianView]#Element: euclidianView#
+selectionAllowed="xs:boolean [0..1]"
+>
+</axis>
+
+=== Element: euclidianView
 
 XML Instance Representation
 
 [[Element:_euclidianView_xibox]]
-<euclidianView>
+<euclidianView
+>
 
 <viewNumber
+> [0..1]
 
-viewNo="xref:Common_XML_tags_and_types.adoc[positiveInt] [0..1]"
+</viewNumber>
 
-/> [0..1]
+<xref:Common_XML_tags_and_types.adoc[size]> ... </xref:Common_XML_tags_and_types.adoc[size]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[size]> ... </xref:XML_tags_in_geogebra_xml.adoc[size]> [0..1]
 
 <coordSystem
+> [0..1]
 
-xZero="xs:double [0..1]"
+</coordSystem>
 
-yZero="xs:double [0..1]"
-
-scale="xs:double [0..1]"
-
-xscale="xs:double [0..1]"
-
-yscale="xs:double [0..1]"
-
-/> [1]
 
 <evSettings
+> [0..1]
 
-axes="xs:boolean [0..1]"
+</evSettings>
 
-grid="xs:boolean [0..1]"
+<bgColor> rgbColor </bgColor> [0..1]
 
-gridIsBold="xs:boolean [0..1]"
+<axesColor> rgbColor </axesColor> [0..1]
 
-pointCapturing="xref:Common_XML_tags_and_types.adoc[pointCapturings] [0..1]"
+<gridColor> rgbColor </gridColor> [0..1]
 
-pointStyle="xref:Common_XML_tags_and_types.adoc[pointStyles] [0..1]"
 
-rightAngleStyle="xref:Common_XML_tags_and_types.adoc[rightAngleStyles] [0..1]"
+<rulerType
+> [0..1]
 
-checkboxSize="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
+</rulerType>
 
-gridType="xref:Common_XML_tags_and_types.adoc[gridTypes] [0..1]"
+<rulerColor> rgbColor </rulerColor> [0..1]
 
-/> [1]
-
-<bgColor> xref:Common_XML_tags_and_types.adoc[rgbColor] </bgColor> [1]
-
-<axesColor> xref:Common_XML_tags_and_types.adoc[rgbColor] </axesColor> [1]
-
-<gridColor> xref:Common_XML_tags_and_types.adoc[rgbColor] </gridColor> [1]
 
 <lineStyle
+> [0..1]
 
-axes="xref:Common_XML_tags_and_types.adoc[axisTypes] [0..1]"
+</lineStyle>
 
-grid="xref:Common_XML_tags_and_types.adoc[lineTypes] [0..1]"
 
-/> [1]
+<labelStyle
+> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[axis]> ... </xref:XML_tags_in_geogebra_xml.adoc[axis]> [2..2]
+</labelStyle>
+
+<xref:Common_XML_tags_and_types.adoc[axis]> ... </xref:Common_XML_tags_and_types.adoc[axis]> [2..2]
+
 
 <grid
+> [0..1]
 
-distX="xs:double [0..1]"
-
-distY="xs:double [0..1]"
-
-distTheta="xs:double [0..1]"
-
-/> [0..1]
+</grid>
 
 </euclidianView>
 
-=== [#Element:_euclidianView3D]#Element: euclidianView3D#
+=== Element: euclidianView3D
 
 XML Instance Representation
 
 [[Element:_euclidianView3D_xibox]]
-<euclidianView3D>
+<euclidianView3D
+>
+<xref:Common_XML_tags_and_types.adoc[size]> ... </xref:Common_XML_tags_and_types.adoc[size]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[size]> ... </xref:XML_tags_in_geogebra_xml.adoc[size]> [0..1]
 
 <coordSystem
+> [0..1]
 
-xZero="xs:double [0..1]"
+</coordSystem>
 
-yZero="xs:double [0..1]"
+<evSettings/> [0..1]
 
-zZero="xs:double [0..1]"
+<xref:Common_XML_tags_and_types.adoc[axis]> ... </xref:Common_XML_tags_and_types.adoc[axis]> [3..3]
 
-scale="xs:double [0..1]"
-
-xAngle="xs:double [0..1]"
-
-zAngle="xs:double [0..1]"
-
-/> [1]
-
-<evSettings> ... </evSettings> [0..1]
-
-<xref:XML_tags_in_geogebra_xml.adoc[axis]> ... </xref:XML_tags_in_geogebra_xml.adoc[axis]> [3..3]
 
 <plate
+> [0..1]
 
-show="xs:boolean [0..1]"
+</plate>
 
-/> [1]
+<bgColor> rgbColor </bgColor> [0..1]
 
-<bgColor> xref:Common_XML_tags_and_types.adoc[rgbColor] </bgColor> [1]
 
 <grid
+> [0..1]
 
-show="xs:boolean [0..1]"
+</grid>
 
-/> [0..1]
 
 <clipping
+> [0..1]
 
-use="xs:boolean [0..1]"
+</clipping>
 
-show="xs:boolean [0..1]"
-
-size="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
-
-/> [1]
 
 <projection
+> [0..1]
 
-type="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
-
-distance="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
-
-separation="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
-
-obliqueAngle="xs:double [0..1]"
-
-obliqueFactor="xs:double [0..1]"
-
-/> [1]
+</projection>
 
 </euclidianView3D>
 
-=== [#Element:_geogebra]#Element: geogebra#
+=== Element: geogebra
 
 XML Instance Representation
 
@@ -220,224 +188,141 @@ id="xs:string [0..1]"
 
 app="xs:string [0..1]"
 
+subApp="xs:string [0..1]"
+
 platform="xs:string [0..1]"
-
 >
+<xref:Common_XML_tags_and_types.adoc[gui]> ... </xref:Common_XML_tags_and_types.adoc[gui]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[gui]> ... </xref:XML_tags_in_geogebra_xml.adoc[gui]> [1]
+<xref:Common_XML_tags_and_types.adoc[euclidianView]> ... </xref:Common_XML_tags_and_types.adoc[euclidianView]> [0..2]
 
-<xref:XML_tags_in_geogebra_xml.adoc[euclidianView]> ... </xref:XML_tags_in_geogebra_xml.adoc[euclidianView]> [0..2]
+<xref:Common_XML_tags_and_types.adoc[euclidianView3D]> ... </xref:Common_XML_tags_and_types.adoc[euclidianView3D]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[euclidianView3D]> ... </xref:XML_tags_in_geogebra_xml.adoc[euclidianView3D]> [0..1]
+<xref:Common_XML_tags_and_types.adoc[spreadsheetView]> ... </xref:Common_XML_tags_and_types.adoc[spreadsheetView]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[spreadsheetView]> ... </xref:XML_tags_in_geogebra_xml.adoc[spreadsheetView]> [0..1]
+<xref:Common_XML_tags_and_types.adoc[algebraView]> ... </xref:Common_XML_tags_and_types.adoc[algebraView]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[algebraView]> ... </xref:XML_tags_in_geogebra_xml.adoc[algebraView]> [0..1]
+<xref:Common_XML_tags_and_types.adoc[probabilityCalculator]> ... </xref:Common_XML_tags_and_types.adoc[probabilityCalculator]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[keyboard]> ... </xref:XML_tags_in_geogebra_xml.adoc[keyboard]> [0..1]
+<xref:Common_XML_tags_and_types.adoc[keyboard]> ... </xref:Common_XML_tags_and_types.adoc[keyboard]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[kernel]> ... </xref:XML_tags_in_geogebra_xml.adoc[kernel]> [1]
+<xref:Common_XML_tags_and_types.adoc[kernel]> ... </xref:Common_XML_tags_and_types.adoc[kernel]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[scripting]> ... </xref:XML_tags_in_geogebra_xml.adoc[scripting]> [0..1]
+<xref:Common_XML_tags_and_types.adoc[tableview]> ... </xref:Common_XML_tags_and_types.adoc[tableview]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[euclidianView3D]> ... </xref:XML_tags_in_geogebra_xml.adoc[euclidianView3D]> [0..1]
+<xref:Common_XML_tags_and_types.adoc[scripting]> ... </xref:Common_XML_tags_and_types.adoc[scripting]> [0..1]
 
-<xref:Common_XML_tags_and_types.adoc[construction]> ... </xref:Common_XML_tags_and_types.adoc[construction]>
-\[0..1]
+<xref:Common_XML_tags_and_types.adoc[euclidianView3D]> ... </xref:Common_XML_tags_and_types.adoc[euclidianView3D]> [0..1]
+
+<xref:Common_XML_tags_and_types.adoc[construction]> ... </xref:Common_XML_tags_and_types.adoc[construction]> [0..1]
 
 </geogebra>
 
-=== [#Element:_gui]#Element: gui#
+=== Element: gui
 
 XML Instance Representation
 
 [[Element:_gui_xibox]]
-<gui>
-
+<gui
+>
 Start xref:XML_Glossary.adoc[Choice] [0..*]
 
 <window
+> [0..1]
 
-width="xref:Common_XML_tags_and_types.adoc[positiveInt] [1]"
+</window>
 
-height="xref:Common_XML_tags_and_types.adoc[positiveInt] [1]"
 
-/> [0..1]
+<perspectives
+> [0..1]
 
-<perspectives> [0..1]
-
-<xref:XML_tags_in_geogebra_xml.adoc[perspective]> ... </xref:XML_tags_in_geogebra_xml.adoc[perspective]> [1..*]
+<xref:Common_XML_tags_and_types.adoc[perspective]> ... </xref:Common_XML_tags_and_types.adoc[perspective]> [1..*]
 
 </perspectives>
 
+
 <settings
-
-ignoreDocument="xs:boolean [0..1]"
-
-showTitleBar="xs:boolean [0..1]"
-
-allowStyleBar="xs:boolean [0..1]"
-
-/> [1]
-
-<labelingStyle> xref:Common_XML_tags_and_types.adoc[intVal] </labelingStyle> [0..1]
-
-<mouse
-
-reverseWheel="xs:boolean [0..1]"
-
-/> [1]
-
-<consProtColumns
-
-col0="xs:boolean [0..1]"
-
-col1="xs:boolean [0..1]"
-
-col2="xs:boolean [0..1]"
-
-col3="xs:boolean [0..1]"
-
-col4="xs:boolean [0..1]"
-
-col5="xs:boolean [0..1]"
-
-col6="xs:boolean [0..1]"
-
-col7="xs:boolean [0..1]"
-
-/> [0..1]
-
-<consProtocol
-
-useColors="xs:boolean [0..1]"
-
-addIcons="xs:boolean [0..1]"
-
-showOnlyBreakpoints="xs:boolean [0..1]"
-
-/> [0..1]
-
-<dataAnalysis
-
-mode="xs:int [0..1]"
-
 > [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[variable]> ... </xref:XML_tags_in_geogebra_xml.adoc[variable]> [1]
+</settings>
+
+<labelingStyle> intVal </labelingStyle> [0..1]
+
+
+<mouse
+> [0..1]
+
+</mouse>
+
+
+<consProtColumns
+> [0..1]
+
+</consProtColumns>
+
+
+<consProtocol
+> [0..1]
+
+</consProtocol>
+
+
+<dataAnalysis
+> [0..1]
+
+<xref:Common_XML_tags_and_types.adoc[variable]> ... </xref:Common_XML_tags_and_types.adoc[variable]> [0..1]
 
 </dataAnalysis>
 
+
 <consProtNavigationBar
+> [0..1]
 
-show="xs:boolean [0..1]"
+</consProtNavigationBar>
 
-playButton="xs:boolean [0..1]"
+<show/> [0..1]
 
-playDelay="xs:double [0..1]"
+<xref:Common_XML_tags_and_types.adoc[splitDivider]> ... </xref:Common_XML_tags_and_types.adoc[splitDivider]> [0..1]
 
-protButton="xs:boolean [0..1]"
+<xref:Common_XML_tags_and_types.adoc[toolbar]> ... </xref:Common_XML_tags_and_types.adoc[toolbar]> [0..1]
 
-consStep="xs:int [0..1]"
-
-/> [0..1]
-
-<show> ... </show> [0..1]
-
-<xref:XML_tags_in_geogebra_xml.adoc[splitDivider]> ... </xref:XML_tags_in_geogebra_xml.adoc[splitDivider]> [0..1]
-
-<xref:XML_tags_in_geogebra_xml.adoc[toolbar]> ... </xref:XML_tags_in_geogebra_xml.adoc[toolbar]> [0..1]
 
 <font
+> [0..1]
 
-size="xref:Common_XML_tags_and_types.adoc[positiveInt] [1]"
+</font>
 
-/> [0..1]
 
 <menuFont
+> [0..1]
 
-size="xs:int [1]"
+</menuFont>
 
-/> [0..1]
 
 <tooltipSettings
+> [0..1]
 
-timeout="xs:int [0..1]"
+</tooltipSettings>
 
-language="xs:string [0..1]"
-
-/> [0..1]
 
 <graphicsSettings
+> [0..1]
 
-javaLatexFonts="xs:boolean [0..1]"
-
-/> [1]
+</graphicsSettings>
 
 End Choice
-
 </gui>
 
-=== [#Element:_kernel]#Element: kernel#
+=== Element: kernel
 
 XML Instance Representation
 
 [[Element:_kernel_xibox]]
-<kernel>
-
-Start xref:XML_Glossary.adoc[All] [0..1]
-
-<uses3D> xref:Common_XML_tags_and_types.adoc[boolVal] </uses3D> [0..1]
-
-<continuous> xref:Common_XML_tags_and_types.adoc[boolVal] </continuous> [0..1]
-
-<usePathAndRegionParameters> xref:Common_XML_tags_and_types.adoc[stringVal] </usePathAndRegionParameters> [0..1]
-
-<decimals> xref:Common_XML_tags_and_types.adoc[intVal] </decimals> [1]
-
-<significantFigures> xref:Common_XML_tags_and_types.adoc[intVal] </significantFigures> [0..1]
-
-<angleUnit
-
-val="xref:Common_XML_tags_and_types.adoc[angleUnits] [1]"
-
-/> [1]
-
-<algebraStyle
-
-val="xref:Common_XML_tags_and_types.adoc[algebraStyles] [1]"
-
-spreadsheet="xref:Common_XML_tags_and_types.adoc[algebraStyles] [1]"
-
-/> [0..1]
-
-<coordStyle> xref:Common_XML_tags_and_types.adoc[intVal] </coordStyle> [1]
-
-<startAnimation> xref:Common_XML_tags_and_types.adoc[boolVal] </startAnimation> [0..1]
-
-<angleFromInvTrig> xref:Common_XML_tags_and_types.adoc[boolVal] </angleFromInvTrig> [0..1]
-
-<localization
-
-digits="xs:boolean [0..1]"
-
-labels="xs:boolean [0..1]"
-
-/> [0..1]
-
-<casSettings
-
-timeout="xs:double [0..1]"
-
-expRoots="xs:boolean [0..1]"
-
-/> [0..1]
-
-End All
-
+<kernel
+>
 </kernel>
 
-=== [#Element:_keyboard]#Element: keyboard#
+=== Element: keyboard
 
 XML Instance Representation
 
@@ -446,17 +331,17 @@ XML Instance Representation
 
 language="xs:string [0..1]"
 
-width="xref:Common_XML_tags_and_types.adoc[positiveInt] [0..1]"
+width="positiveInt [0..1]"
 
-height="xref:Common_XML_tags_and_types.adoc[positiveInt] [0..1]"
+height="positiveInt [0..1]"
 
 opacity="xs:double [0..1]"
 
 show="xs:boolean [0..1]"
+>
+</keyboard>
 
-/>
-
-=== [#Element:_pane]#Element: pane#
+=== Element: pane
 
 XML Instance Representation
 
@@ -465,13 +350,13 @@ XML Instance Representation
 
 location="xs:string [1]"
 
-divider="xref:Common_XML_tags_and_types.adoc[javaDouble] [0..1]"
+divider="javaDouble [0..1]"
 
-orientation="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
+orientation="nonNegInt [0..1]"
+>
+</pane>
 
-/>
-
-=== [#Element:_perspective]#Element: perspective#
+=== Element: perspective
 
 XML Instance Representation
 
@@ -479,52 +364,73 @@ XML Instance Representation
 <perspective
 
 id="xs:string [0..1]"
-
 >
 
-<panes> [1]
+<panes
+> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[pane]> ... </xref:XML_tags_in_geogebra_xml.adoc[pane]> [1..*]
+<xref:Common_XML_tags_and_types.adoc[pane]> ... </xref:Common_XML_tags_and_types.adoc[pane]> [0..*]
 
 </panes>
 
-<views> [1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[view]> ... </xref:XML_tags_in_geogebra_xml.adoc[view]> [1..*]
+<views
+> [0..1]
+
+<xref:Common_XML_tags_and_types.adoc[view]> ... </xref:Common_XML_tags_and_types.adoc[view]> [0..*]
 
 </views>
 
-<toolbar> xref:XML_tags_in_geogebra_xml.adoc[toolbar] </toolbar> [1]
+<toolbar> xref:#Type:_toolbar_xibox[toolbar] </toolbar> [0..1]
+
 
 <show
+> [0..1]
 
-axes="xs:boolean [0..1]"
+</show>
 
-grid="xs:boolean [0..1]"
-
-/> [0..1]
 
 <input
+> [0..1]
 
-show="xs:boolean [0..1]"
+</input>
 
-cmd="xs:boolean [0..1]"
-
-top="xref:XML_tags_in_geogebra_xml.adoc[algebraPosition] [0..1]"
-
-/> [1]
 
 <dockBar
+> [0..1]
 
-show="xs:boolean [0..1]"
-
-east="xs:boolean [0..1]"
-
-/> [0..1]
+</dockBar>
 
 </perspective>
 
-=== [#Element:_scripting]#Element: scripting#
+=== Element: probabilityCalculator
+
+XML Instance Representation
+
+[[Element:_probabilityCalculator_xibox]]
+<probabilityCalculator
+>
+
+<distribution
+> [0..1]
+
+</distribution>
+
+
+<interval
+> [0..1]
+
+</interval>
+
+
+<statisticsCollection
+> [0..1]
+
+</statisticsCollection>
+
+</probabilityCalculator>
+
+=== Element: scripting
 
 XML Instance Representation
 
@@ -536,12 +442,10 @@ language="xs:string [0..1]"
 disabled="xs:boolean [0..1]"
 
 blocked="xs:boolean [0..1]"
+>
+</scripting>
 
-/>
-
-=== [#Element:_show]#Element: show#
-
-Deprecated since 4.0, use perspectives instead.
+=== Element: show
 
 XML Instance Representation
 
@@ -557,115 +461,108 @@ auxiliaryObjects="xs:boolean [0..1]"
 algebraInput="xs:boolean [0..1]"
 
 cmdList="xs:boolean [0..1]"
+>
+</show>
 
-/>
-
-=== [#Element:_size]#Element: size#
+=== Element: size
 
 XML Instance Representation
 
 [[Element:_size_xibox]]
 <size
 
-width="xref:Common_XML_tags_and_types.adoc[nonNegInt] [1]"
+width="nonNegInt [1]"
 
-height="xref:Common_XML_tags_and_types.adoc[nonNegInt] [1]"
+height="nonNegInt [1]"
+>
+</size>
 
-/>
-
-=== [#Element:_splitDivider]#Element: splitDivider#
-
-Deprecated since 4.0, use perspectives/perspective/panes instead.
+=== Element: splitDivider
 
 XML Instance Representation
 
 [[Element:_splitDivider_xibox]]
 <splitDivider
 
-loc="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
+loc="nonNegInt [0..1]"
 
-locVertical="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
+locVertical="nonNegInt [0..1]"
 
-loc2="xref:Common_XML_tags_and_types.adoc[positiveInt] [0..1]"
+loc2="positiveInt [0..1]"
 
-locVertical2="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
+locVertical2="nonNegInt [0..1]"
 
 horizontal="xs:boolean [0..1]"
+>
+</splitDivider>
 
-/>
-
-=== [#Element:_spreadsheetView]#Element: spreadsheetView#
+=== Element: spreadsheetView
 
 XML Instance Representation
 
 [[Element:_spreadsheetView_xibox]]
-<spreadsheetView>
+<spreadsheetView
+>
+<xref:Common_XML_tags_and_types.adoc[size]> ... </xref:Common_XML_tags_and_types.adoc[size]> [0..1]
 
-<xref:XML_tags_in_geogebra_xml.adoc[size]> ... </xref:XML_tags_in_geogebra_xml.adoc[size]> [0..1]
 
 <prefCellSize
+> [0..1]
 
-width="xs:int [0..1]"
+</prefCellSize>
 
-height="xs:int [0..1]"
 
-/> [0..1]
+<dimensions
+> [0..1]
+
+</dimensions>
+
 
 <spreadsheetColumn
+> [0..*]
 
-id="xref:Common_XML_tags_and_types.adoc[nonNegInt] [1]"
+</spreadsheetColumn>
 
-width="xref:Common_XML_tags_and_types.adoc[positiveInt] [1]"
-
-/> [0..*]
 
 <selection
+> [0..1]
 
-hScroll="xs:integer [0..1]"
+</selection>
 
-vScroll="xs:integer [0..1]"
-
-column="xs:integer [0..1]"
-
-row="xs:integer [0..1]"
-
-/> [0..1]
 
 <layout
+> [0..1]
 
-showGrid="xs:boolean [0..1]"
+</layout>
 
-showFormulaBar="xs:boolean [0..1]"
-
-showHScrollBar="xs:boolean [0..1]"
-
-showVScrollBar="xs:boolean [0..1]"
-
-showBrowserPanel="xs:boolean [0..1]"
-
-showColumnHeader="xs:boolean [0..1]"
-
-showRowHeader="xs:boolean [0..1]"
-
-allowSpecialEditor="xs:boolean [0..1]"
-
-allowToolTips="xs:boolean [0..1]"
-
-equalsRequired="xs:boolean [0..1]"
-
-/> [0..1]
 
 <spreadsheetCellFormat
+> [0..1]
 
-formatMap="xs:string [0..1]"
-
-/> [0..1]
+</spreadsheetCellFormat>
 
 </spreadsheetView>
 
-=== [#Element:_toolbar]#Element: toolbar#
+=== Element: tableview
 
-Deprecated since 4.0, use perspectives/perspective/toolbar instead.
+XML Instance Representation
+
+[[Element:_tableview_xibox]]
+<tableview
+
+min="xs:double [0..1]"
+
+max="xs:double [0..1]"
+
+step="xs:double [0..1]"
+
+xValues="xs:string [0..1]"
+
+xCaption="xs:string [0..1]"
+>
+</tableview>
+
+=== Element: toolbar
 
 XML Instance Representation
 
@@ -673,32 +570,32 @@ XML Instance Representation
 <toolbar
 
 str="xs:string [0..1]"
+>
+</toolbar>
 
-/>
-
-=== [#Element:_variable]#Element: variable#
+=== Element: variable
 
 XML Instance Representation
 
 [[Element:_variable_xibox]]
-<variable>
+<variable
+>
 
 <item
+> [0..*]
 
-ranges="xs:string [0..1]"
-
-/> [1..*]
+</item>
 
 </variable>
 
-=== [#Element:_view]#Element: view#
+=== Element: view
 
 XML Instance Representation
 
 [[Element:_view_xibox]]
 <view
 
-id="xref:Common_XML_tags_and_types.adoc[positiveInt] [1]"
+id="positiveInt [1]"
 
 toolbar="xs:string [0..1]"
 
@@ -710,18 +607,15 @@ stylebar="xs:boolean [0..1]"
 
 location="xs:string [0..1]"
 
-size="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
+size="nonNegInt [0..1]"
 
 window="xs:string [0..1]"
+>
+</view>
 
-/>
+== Global Definitions
 
-....
-                    ==Global Definitions==
-                    
-....
-
-=== [#Type:_toolbar]#Type: toolbar#
+=== Type: toolbar
 
 [cols=",",]
 |===
@@ -740,11 +634,10 @@ show="xs:boolean [0..1]"
 
 items="xs:string [0..1]"
 
-position="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
-
+position="nonNegInt [0..1]"
 />
 
-=== [#Type:_algebraPosition]#Type: algebraPosition#
+=== Type: algebraPosition
 
 [cols=",",]
 |===
@@ -752,6 +645,12 @@ position="xref:Common_XML_tags_and_types.adoc[nonNegInt] [0..1]"
 |Sub-types: |None
 |===
 
-* Base XSD Type: string
+* Base XSD Type: xs:string
 
 * _pattern_ = true|false|algebra
+
+XML Instance Representation
+
+[[Type:_algebraPosition_xibox]]
+<...
+/>
