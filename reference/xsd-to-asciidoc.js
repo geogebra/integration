@@ -162,13 +162,17 @@ class XsdToAsciidoc {
   }
 
   generateGlobalDeclarations() {
-    if (this.elements.size === 0) return;
+    // Filter elements that are defined in the current source file only
+    const localElements = Array.from(this.elements.entries())
+      .filter(([_, data]) => data.sourceFile === this.sourceFile);
+    
+    if (localElements.size === 0 && localElements.length === 0) return;
 
     this.output.push('== Global Declarations');
     this.output.push('');
 
     // Generate elements in a reasonable order
-    const sortedElements = Array.from(this.elements.entries())
+    const sortedElements = localElements
       .sort((a, b) => a[0].localeCompare(b[0]));
     
     sortedElements.forEach(([name, data]) => {
@@ -195,7 +199,6 @@ class XsdToAsciidoc {
     }
     if (complexType && complexType[0] && complexType[0]['xs:attribute']) {
       this.generateAttributeList(complexType[0]['xs:attribute'], !hasAttrs);
-      hasAttrs = true;
     }
 
     this.output.push('>');
@@ -230,7 +233,7 @@ class XsdToAsciidoc {
     });
   }
 
-  generateComplexTypeContent(complexType, depth) {
+  generateComplexTypeContent(complexType) {
     if (!complexType) return;
 
     // Handle sequence
@@ -351,7 +354,7 @@ class XsdToAsciidoc {
 
             this.output.push(`> [${occurrence}]`);
             this.output.push('');
-            this.generateComplexTypeContent(childType[0], 1);
+            this.generateComplexTypeContent(childType[0]);
             this.output.push(`</${$.name}>`);
             this.output.push('');
           } else {
@@ -377,24 +380,25 @@ class XsdToAsciidoc {
   }
 
   generateTypeDefinitions() {
-    // Generate complex types
-    const sortedTypes = Array.from(this.types.entries())
+    // Filter types that are defined in the current source file only
+    const localTypes = Array.from(this.types.entries())
+      .filter(([_, data]) => data.sourceFile === this.sourceFile)
       .sort((a, b) => a[0].localeCompare(b[0]));
     
-    if (sortedTypes.length > 0 || this.simpleTypes.size > 0) {
+    const localSimpleTypes = Array.from(this.simpleTypes.entries())
+      .filter(([_, data]) => data.sourceFile === this.sourceFile)
+      .sort((a, b) => a[0].localeCompare(b[0]));
+    
+    if (localTypes.length > 0 || localSimpleTypes.length > 0) {
       this.output.push('== Global Definitions');
       this.output.push('');
     }
 
-    sortedTypes.forEach(([name, data]) => {
+    localTypes.forEach(([name, data]) => {
       this.generateComplexTypeDefinition(name, data.type);
     });
 
-    // Generate simple types
-    const sortedSimpleTypes = Array.from(this.simpleTypes.entries())
-      .sort((a, b) => a[0].localeCompare(b[0]));
-    
-    sortedSimpleTypes.forEach(([name, data]) => {
+    localSimpleTypes.forEach(([name, data]) => {
       this.generateSimpleTypeDefinition(name, data.type);
     });
   }
